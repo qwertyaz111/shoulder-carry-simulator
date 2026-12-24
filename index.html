@@ -353,7 +353,7 @@ function swapAB() {
 
 function createMannequin(color, heightCm, gender, name, role) {
     const group = new THREE.Group();
-    const h = heightCm * 0.01;
+    const h = heightCm * 0.01 / 1.039; // 頭頂（中心0.935h＋頭球半径0.104h＝1.039h）が入力身長に一致するよう、形・比率そのまま全体を縮める
     const bodyMat = new THREE.MeshPhongMaterial({
         color: color,
         transparent: true,
@@ -630,7 +630,7 @@ function setupRiceBaleCarry(A, B) {
     A.nameTag.position.copy(A.pivot.worldToLocal(eyeA.clone().add(new THREE.Vector3(0.20, 0.38, m * 0.05))));
     B.nameTag.position.copy(B.pivot.worldToLocal(eyeB.clone().add(new THREE.Vector3(-0.16, 0.34, -m * 0.05))));
 
-    A.userData.topY = Math.max(b.height, eyeA.y + 0.25);
+    A.userData.topY = Math.max(b.height * 1.039, eyeA.y + 0.25); // Bの頭頂＝モデル高さ×1.039
 }
 
 function updateScene() {
